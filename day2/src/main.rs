@@ -9,20 +9,23 @@ fn arrange_color(input: &str) -> String {
         *counts.entry(c).or_insert(0) += 1;
     }
 
-    let colors = vec!['r', 'o', 'y', 'g', 'b', 'v'];
+    // let colors = vec!['r', 'o', 'y', 'g', 'b', 'v'];
     let mut rearranged_string = String::new();
-    for color in colors {
-        if let Some(count) = counts.get(&color) {
-            for _ in 0..*count {
-                rearranged_string.push(color);
-            }
-        }
-    }
-    return rearranged_string;
+    // select r first and every repeatation of r, then select the longest 
+    // distant color from r which is v, then select every v because from v to v is 6 , after 
+    // v is over then select longest distant color from v which is b and every b cause b to b is 6 
+    // from b select g and from g to g, then select y and y to y 
+    rearranged_string.push_str(&"r".repeat(*counts.get(&'r').unwrap_or(&0)));
+    rearranged_string.push_str(&"v".repeat(*counts.get(&'v').unwrap_or(&0)));
+    rearranged_string.push_str(&"b".repeat(*counts.get(&'b').unwrap_or(&0)));
+    rearranged_string.push_str(&"g".repeat(*counts.get(&'g').unwrap_or(&0)));
+    rearranged_string.push_str(&"y".repeat(*counts.get(&'y').unwrap_or(&0)));
+    rearranged_string.push_str(&"o".repeat(*counts.get(&'o').unwrap_or(&0)));
 
+    return rearranged_string
 }
 fn main() {
-    let file = File::open("example.txt").unwrap();
+    let file = File::open("input.txt").unwrap();
     let mut reader = BufReader::new(file);
 
     let mut input = String::new();
@@ -40,6 +43,12 @@ fn main() {
 
         let distance = (target + 6 - current) % 6;
         let distance = if distance == 0 { 6 } else { distance };
+        println!(
+            "\n {} -> {} : {}",
+            colors[current],
+            instruction,
+            distance
+        );
 
         total_distance += distance;
         current = target;
