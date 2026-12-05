@@ -2,6 +2,8 @@ use std::fs::File;
 use std::io::{BufReader, Read};
 use std::collections::HashMap;
 
+// comment arrange function for part 1
+
 fn arrange_color(input: &str) -> String {
     let mut counts: HashMap<char, usize> = HashMap::new();
 
