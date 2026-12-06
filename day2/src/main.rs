@@ -16,7 +16,7 @@ fn arrange_color(input: &str) -> String {
     // select r first and every repeatation of r, then select the longest 
     // distant color from r which is v, then select every v because from v to v is 6 , after 
     // v is over then select longest distant color from v which is b and every b cause b to b is 6 
-    // from b select g and from g to g, then select y and y to y 
+    // from b select g and from g to g, then select y and y to y  and o 
     rearranged_string.push_str(&"r".repeat(*counts.get(&'r').unwrap_or(&0)));
     rearranged_string.push_str(&"v".repeat(*counts.get(&'v').unwrap_or(&0)));
     rearranged_string.push_str(&"b".repeat(*counts.get(&'b').unwrap_or(&0)));
